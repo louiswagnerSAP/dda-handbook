@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Intern Onboarding — SAP Digital Hub Barcelona</title>
+<style>
+:root {
+  --navy:   #00144a;
+  --blue-1: #0040b0;
+  --blue-2: #1b90ff;
+  --blue-3: #89d1ff;
+  --blue-4: #ebf8ff;
+  --pink-1: #ba066c;
+  --pink-2: #feadc8;
+  --pink-3: #fecbda;
+  --pink-4: #ffdce8;
+  --teal:   #035663;
+  --gold:   #ffc933;
+  --white:  #ffffff;
+  --text:   #191919;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'72 Brand','Segoe UI',Arial,sans-serif; background:var(--navy); color:var(--white); }
+
+/* NAV */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:var(--pink-2);
+  display:flex; align-items:center;
+  padding:0 40px;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+  flex-wrap:wrap; gap:0;
+}
+nav .logo { font-size:20px; font-weight:900; color:var(--navy); margin-right:28px; letter-spacing:-1px; text-decoration:none; flex-shrink:0; }
+nav a.nl {
+  display:block; padding:20px 18px;
+  color:var(--navy); font-weight:700; font-size:13px;
+  text-decoration:none; text-transform:uppercase; letter-spacing:.5px;
+  transition:background .15s; white-space:nowrap;
+}
+nav a.nl:hover, nav a.nl.active { background:rgba(0,0,0,.09); }
+.nav-gap { flex:1; }
+.nav-btns { display:flex; gap:10px; align-items:center; padding:10px 0; flex-shrink:0; }
+.nav-btn {
+  padding:11px 22px; border-radius:100px;
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.4px;
+  text-decoration:none; transition:all .15s; white-space:nowrap;
+}
+.nb-dda { background:var(--navy); color:var(--blue-3); border:2px solid transparent; }
+.nb-dda:hover { background:var(--blue-1); color:var(--white); }
+.nb-sda { background:transparent; color:var(--navy); border:2px solid var(--navy); }
+.nb-sda:hover { background:var(--navy); color:var(--blue-3); }
+
+/* NOTE */
+.note-bar {
+  background:var(--blue-3); color:var(--navy);
+  text-align:center; padding:9px;
+  font-size:12px; font-weight:700; letter-spacing:.4px;
+}
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg, var(--navy) 55%, #0030a0 100%);
+  padding:100px 80px 80px;
+  position:relative; overflow:hidden;
+}
+.hero::after {
+  content:''; position:absolute; right:-80px; bottom:-80px;
+  width:480px; height:480px; border-radius:50%;
+  background:rgba(137,209,255,.06); pointer-events:none;
+}
+.hero::before {
+  content:'BCN'; position:absolute; right:-10px; top:-20px;
+  font-size:300px; font-weight:900; color:rgba(255,255,255,.03);
+  line-height:1; pointer-events:none; user-select:none;
+}
+.hero-tag {
+  display:inline-block; padding:7px 20px;
+  background:var(--pink-2); color:var(--navy);
+  border-radius:100px; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.5px; margin-bottom:28px;
+}
+.hero h1 {
+  font-size:clamp(48px,7vw,84px); font-weight:900;
+  text-transform:uppercase; line-height:1.0; margin-bottom:20px;
+  position:relative; z-index:1;
+}
+.hero h1 span { color:var(--blue-3); }
+.hero p { font-size:17px; color:#a6d4f5; max-width:560px; line-height:1.75; position:relative; z-index:1; }
+.hero-btns { display:flex; gap:16px; margin-top:40px; flex-wrap:wrap; position:relative; z-index:1; }
+.btn-main {
+  padding:16px 36px; border-radius:100px;
+  background:var(--pink-1); color:var(--white);
+  font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:.4px;
+  text-decoration:none; transition:all .15s;
+}
+.btn-main:hover { background:#9a0059; transform:translateY(-2px); }
+.btn-ghost {
+  padding:16px 36px; border-radius:100px;
+  background:rgba(255,255,255,.08); color:var(--blue-3);
+  font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:.4px;
+  text-decoration:none; border:2px solid rgba(137,209,255,.35); transition:all .15s;
+}
+.btn-ghost:hover { border-color:var(--blue-3); transform:translateY(-2px); }
+
+/* QUICK NAV */
+.quicknav {
+  background:#00102e;
+  padding:20px 80px;
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  border-bottom:1px solid rgba(137,209,255,.1);
+}
+.quicknav::before {
+  content:'Jump to:'; font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.5px; color:rgba(137,209,255,.4); margin-right:6px; flex-shrink:0;
+}
+.qn-card {
+  background:rgba(137,209,255,.07); border:1px solid rgba(137,209,255,.18);
+  border-radius:100px; padding:8px 16px;
+  text-decoration:none; color:var(--white);
+  transition:background .2s;
+  display:flex; align-items:center; gap:7px;
+  white-space:nowrap;
+}
+.qn-card:hover { background:rgba(137,209,255,.18); }
+.qn-icon { font-size:14px; }
+.qn-title { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--blue-3); letter-spacing:.3px; }
+.qn-desc { display:none; }
+
+.qn-card {
+  background:rgba(137,209,255,.07); border:1px solid rgba(137,209,255,.18);
+  border-radius:18px; padding:32px 24px;
+  text-decoration:none; color:var(--white);
+  transition:background .2s, transform .2s;
+  display:flex; flex-direction:column; gap:12px;
+}
+.qn-card:hover { background:rgba(137,209,255,.15); transform:translateY(-4px); }
+.qn-icon { font-size:32px; }
+.qn-title { font-size:15px; font-weight:800; text-transform:uppercase; color:var(--blue-3); }
+.qn-desc  { font-size:13px; opacity:.65; line-height:1.5; }
+
+/* SECTIONS */
+.section { padding:80px 80px; }
+.section.s-alt   { background:#00102e; }
+.section.s-navy  { background:var(--navy); }
+.section.s-maroon { background:linear-gradient(135deg,#510136,var(--pink-1)); }
+
+.sec-title {
+  font-size:clamp(32px,4.5vw,56px); font-weight:900;
+  text-transform:uppercase; margin-bottom:10px; line-height:1.05;
+}
+.sec-title .acc  { color:var(--blue-3); }
+.sec-title .accp { color:var(--pink-2); }
+.sec-title .accg { color:var(--gold); }
+.sec-sub { font-size:15px; color:#a6d4f5; margin-bottom:52px; line-height:1.6; max-width:640px; }
+
+/* 2-COL */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+
+/* PILLARS */
+.pillars { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+.pillar {
+  border-radius:20px; padding:44px 36px;
+  display:flex; flex-direction:column; gap:16px;
+  transition:transform .2s, box-shadow .2s;
+}
+.pillar:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(0,0,0,.35); }
+.pillar.p1 { background:linear-gradient(135deg,var(--blue-1),#0027a0); }
+.pillar.p2 { background:linear-gradient(135deg,var(--teal),#024a56); }
+.pillar.p3 { background:linear-gradient(135deg,var(--pink-1),#880055); }
+.pillar-num { font-size:64px; font-weight:900; opacity:.2; line-height:1; }
+.pillar h3  { font-size:26px; font-weight:900; text-transform:uppercase; }
+.pillar p   { font-size:14px; line-height:1.7; opacity:.85; }
+
+/* FRAMEWORK CARDS */
+.fw-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; }
+.fw-card {
+  border-radius:20px; padding:40px 32px;
+  display:flex; flex-direction:column; gap:14px;
+  transition:transform .2s, box-shadow .2s;
+}
+.fw-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,.3); }
+.fw-num { font-size:56px; font-weight:900; opacity:.18; line-height:1; }
+.fw-card h4 { font-size:18px; font-weight:800; text-transform:uppercase; }
+.fw-card p  { font-size:14px; line-height:1.7; opacity:.85; }
+.fw1 { background:linear-gradient(135deg,var(--blue-1),#0030a0); }
+.fw2 { background:linear-gradient(135deg,var(--teal),#024a56); }
+.fw3 { background:linear-gradient(135deg,#510136,var(--pink-1)); }
+.fw4 { background:linear-gradient(135deg,var(--pink-1),#cc0080); }
+.fw5 { background:linear-gradient(135deg,#0040a0,var(--teal)); }
+.fw6 { background:linear-gradient(135deg,var(--teal),var(--blue-1)); }
+.fw7 { background:linear-gradient(135deg,#7a5200,#c48000); }
+
+/* WHO CARDS */
+.who-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+.who-card {
+  background:var(--white); color:var(--text);
+  border-radius:20px; padding:36px 28px;
+  border-top:5px solid var(--pink-2);
+  transition:transform .2s, box-shadow .2s;
+}
+.who-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,.15); }
+.who-card.wc-blue { border-top-color:var(--blue-2); }
+.who-card.wc-gold { border-top-color:var(--gold); }
+.who-card h4 { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--pink-1); margin-bottom:10px; letter-spacing:.4px; }
+.who-card.wc-blue h4 { color:var(--blue-1); }
+.who-card.wc-gold h4 { color:#7a5200; }
+.who-card .wname { font-size:20px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.who-card .wrole { font-size:12px; color:var(--pink-1); font-weight:700; margin-bottom:14px; text-transform:uppercase; letter-spacing:.3px; }
+.who-card.wc-blue .wrole { color:var(--blue-1); }
+.who-card ul { list-style:none; padding:0; font-size:13px; line-height:1.9; color:#444; }
+.who-card ul li::before { content:'· '; color:var(--pink-1); font-weight:700; }
+.who-card.wc-blue ul li::before { color:var(--blue-1); }
+.who-card p  { font-size:13px; color:#555; line-height:1.6; }
+.who-contact { margin-top:14px; font-size:12px; color:#888; border-top:1px solid #eee; padding-top:12px; }
+.who-contact a { color:var(--blue-1); text-decoration:none; display:block; margin-top:2px; }
+
+/* ORG SPLIT */
+.org-split { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.org-col { border-radius:20px; padding:40px 32px; }
+.org-col.oc-l { background:linear-gradient(135deg,var(--blue-1),#0030a0); }
+.org-col.oc-r { background:linear-gradient(135deg,var(--teal),#024a56); }
+.org-col h4 { font-size:22px; font-weight:900; text-transform:uppercase; margin-bottom:20px; }
+.org-col ul { list-style:none; padding:0; display:flex; flex-direction:column; gap:10px; }
+.org-col ul li { font-size:14px; opacity:.85; display:flex; gap:10px; }
+.org-col ul li::before { content:'→'; opacity:.4; flex-shrink:0; }
+
+/* TEAM CARDS */
+.team-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+.team-card {
+  background:rgba(137,209,255,.08); border:1px solid rgba(137,209,255,.2);
+  border-radius:18px; padding:32px 28px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.team-card h4 { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--blue-3); letter-spacing:.4px; }
+.team-card .tname { font-size:20px; font-weight:700; }
+.team-card .trole { font-size:12px; opacity:.55; }
+.team-card a { color:var(--blue-3); font-size:13px; text-decoration:none; }
+.team-card a:hover { text-decoration:underline; }
+
+/* GOTO CARDS */
+.goto-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-top:28px; }
+.goto-card {
+  background:rgba(255,201,51,.08); border:1px solid rgba(255,201,51,.2);
+  border-radius:16px; padding:24px 22px;
+  border-left:4px solid var(--gold);
+}
+.goto-card h5 { font-size:15px; font-weight:700; color:var(--gold); margin-bottom:4px; }
+.goto-card p  { font-size:13px; opacity:.7; }
+
+/* FAQ */
+.faq-wrap { display:flex; flex-direction:column; gap:12px; }
+.faq-item {
+  border-radius:16px; overflow:hidden;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(137,209,255,.15);
+}
+.faq-q {
+  padding:22px 28px; font-size:15px; font-weight:700; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center;
+  color:var(--blue-3); transition:background .15s; line-height:1.4;
+}
+.faq-q:hover { background:rgba(255,255,255,.04); }
+.faq-q .arr { font-style:normal; flex-shrink:0; margin-left:16px; transition:transform .25s; font-size:18px; }
+.faq-item.open .faq-q .arr { transform:rotate(180deg); }
+.faq-a {
+  max-height:0; overflow:hidden; transition:max-height .35s ease, padding .3s;
+  padding:0 28px; font-size:14px; line-height:1.85; color:rgba(255,255,255,.75);
+}
+.faq-item.open .faq-a { max-height:700px; padding:0 28px 24px; }
+.faq-a strong { color:var(--white); }
+.faq-a a { color:var(--blue-3); }
+.faq-a em { color:rgba(255,255,255,.5); }
+
+/* WELLBEING */
+.wb-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+.wb-card {
+  background:rgba(137,209,255,.07); border:1px solid rgba(137,209,255,.18);
+  border-radius:20px; padding:40px 32px; text-align:center;
+  display:flex; flex-direction:column; gap:14px;
+}
+.wb-icon { font-size:40px; }
+.wb-card h4 { font-size:17px; font-weight:800; text-transform:uppercase; }
+.wb-card p  { font-size:14px; opacity:.75; line-height:1.7; }
+
+/* CONTINUE CARDS */
+.continue-grid { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-top:40px; }
+.continue-card {
+  background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.15);
+  border-radius:24px; padding:44px 40px; text-align:center;
+  text-decoration:none; color:var(--white); min-width:260px; flex:1; max-width:340px;
+  display:flex; flex-direction:column; gap:14px; align-items:center;
+  transition:transform .2s, box-shadow .2s, background .2s;
+}
+.continue-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(0,0,0,.4); background:rgba(255,255,255,.12); }
+.continue-card.cc-dda { border-color:rgba(254,173,200,.4); }
+.continue-card.cc-dda:hover { border-color:var(--pink-2); }
+.continue-card.cc-sda { border-color:rgba(137,209,255,.35); }
+.continue-card.cc-sda:hover { border-color:var(--blue-3); }
+.cc-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; opacity:.55; }
+.cc-role { font-size:22px; font-weight:900; text-transform:uppercase; }
+.cc-dda .cc-role { color:var(--pink-2); }
+.cc-sda .cc-role { color:var(--blue-3); }
+.cc-desc { font-size:13px; opacity:.65; line-height:1.6; }
+.cc-arrow { font-size:24px; margin-top:8px; }
+
+/* DIVIDER */
+.divider { height:1px; background:rgba(255,255,255,.07); margin:0 80px; }
+
+/* FOOTER */
+footer {
+  background:#000c1f; padding:48px 80px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+}
+footer p { font-size:13px; color:#4d8fb5; line-height:1.8; }
+.f-links { display:flex; gap:28px; flex-wrap:wrap; }
+.f-links a { color:var(--blue-3); text-decoration:none; font-size:13px; }
+.f-links a:hover { text-decoration:underline; }
+
+/* BACK TOP */
+.back-top {
+  position:fixed; bottom:36px; right:36px; z-index:99;
+  width:52px; height:52px; border-radius:50%;
+  background:var(--pink-1); color:var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; text-decoration:none;
+  box-shadow:0 6px 20px rgba(0,0,0,.35); transition:transform .2s;
+}
+.back-top:hover { transform:translateY(-4px); }
+
+@media(max-width:900px) {
+  .hero, .section, .quicknav, footer { padding-left:24px; padding-right:24px; }
+  .hero::before { display:none; }
+  .two-col, .org-split { grid-template-columns:1fr; }
+  .divider { margin:0 24px; }
+  .nav-btns { gap:6px; }
+  .nav-btn { padding:9px 14px; font-size:11px; }
+  .continue-card { max-width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="note-bar">SAP INTERNAL ONLY — Not intended for external use or publication · Digital Hub Barcelona · EMEA</div>
+
+<nav id="top">
+  <a class="logo" href="#top">SAP</a>
+  <a class="nl" href="#welcome">Welcome</a>
+  <a class="nl" href="#framework">Framework</a>
+  <a class="nl" href="#whoiswho">Who's Who</a>
+  <a class="nl" href="#planbee">Plan Bee</a>
+  <a class="nl" href="#faq">FAQ</a>
+  <span class="nav-gap"></span>
+  <div class="nav-btns">
+    <a class="nav-btn nb-dda" href="dda-guided-journey-v4.html">DDA Journey →</a>
+    <a class="nav-btn nb-sda" href="sda-guided-journey-v4.html">SDA Journey →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">INTERNAL · SAP Only · Barcelona</div>
+  <h1>Local Intern<br><span>Onboarding</span></h1>
+  <p>All you need to know in one place — your complete guide to starting your SAP internship in Barcelona.</p>
+  <div class="hero-btns">
+    <a class="btn-main" href="#welcome">Get Started →</a>
+    <a class="btn-ghost" href="#faq">FAQ</a>
+  </div>
+  <p style="margin-top:24px;font-size:12px;color:#89d1ff;opacity:.5;">Updated June 2026 · Admin: Louis Wagner · louis.wagner@sap.com</p>
+</section>
+
+<!-- QUICK NAV -->
+<div class="quicknav">
+  <a class="qn-card" href="#framework">
+    <span class="qn-icon">📋</span>
+    <span class="qn-title">Intern Framework</span>
+  </a>
+  <a class="qn-card" href="#whoiswho">
+    <span class="qn-icon">👥</span>
+    <span class="qn-title">Who is Who?</span>
+  </a>
+  <a class="qn-card" href="#planbee">
+    <span class="qn-icon">🐝</span>
+    <span class="qn-title">Plan Bee Team</span>
+  </a>
+  <a class="qn-card" href="#faq">
+    <span class="qn-icon">❓</span>
+    <span class="qn-title">FAQ</span>
+  </a>
+  <a class="qn-card" href="https://docs.google.com/forms/d/e/1FAIpQLSfo1uFc0jgmrloQfqEYNz5I5SL976eJ0oiRAqgFR-lrkO9KLw/viewform" target="_blank">
+    <span class="qn-icon">💬</span>
+    <span class="qn-title">Feedback</span>
+  </a>
+</div>
+
+<div class="divider"></div>
+
+<!-- WELCOME -->
+<section class="section s-navy" id="welcome">
+  <h2 class="sec-title">Welcome to <span class="acc">SAP!</span></h2>
+  <p class="sec-sub">Welcome aboard! Your onboarding starts here. Here you will find answers to common questions, useful tools, and an overview of important processes.</p>
+
+  <div class="two-col" style="margin-bottom:56px;">
+    <div>
+      <h3 style="font-size:26px;font-weight:900;text-transform:uppercase;color:var(--blue-3);margin-bottom:20px;">The SAP Internship Experience Program (iXp)</h3>
+      <p style="font-size:15px;line-height:1.8;opacity:.85;margin-bottom:16px;">SAP iXp is a global, paid internship program designed to give university students <strong>meaningful, real-world experience</strong> at SAP while helping them grow professionally and personally.</p>
+      <p style="font-size:15px;line-height:1.8;opacity:.85;margin-bottom:24px;">Interns are placed in a collaborative, project-driven environment where they learn by doing, connect with teams across the world, and build skills that prepare them for their future careers.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://sap.sharepoint.com/sites/123352" target="_blank" style="background:var(--blue-1);color:var(--white);padding:14px 28px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;transition:all .15s;" onmouseover="this.style.background='#0060e0'" onmouseout="this.style.background='var(--blue-1)'">iXp SharePoint ↗</a>
+        <a href="https://teams.microsoft.com/l/team/19%3a5d3fc4b831444697a23b119d674205c7%40thread.tacv2/conversations?groupId=b0bf9f58-9f7c-451a-a943-b43f2ca71c0d" target="_blank" style="background:rgba(137,209,255,.1);color:var(--blue-3);padding:14px 28px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;border:2px solid rgba(137,209,255,.3);">iXp Community ↗</a>
+      </div>
+    </div>
+    <div style="background:rgba(137,209,255,.06);border:1px solid rgba(137,209,255,.15);border-radius:20px;padding:36px 32px;">
+      <p style="font-size:13px;opacity:.55;text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:20px;">3 Key Pillars as foundation</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--blue-1);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">K</div>
+          <div><p style="font-size:15px;font-weight:700;margin-bottom:4px;">KNOW</p><p style="font-size:13px;opacity:.7;line-height:1.5;">Understanding of SAP's business, ecosystem and products.</p></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">C</div>
+          <div><p style="font-size:15px;font-weight:700;margin-bottom:4px;">CONNECT</p><p style="font-size:13px;opacity:.7;line-height:1.5;">Strengthen professional network and build lasting connections.</p></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--pink-1);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">G</div>
+          <div><p style="font-size:15px;font-weight:700;margin-bottom:4px;">GROWTH</p><p style="font-size:13px;opacity:.7;line-height:1.5;">Prepare for your career journey and foster on-going learning.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wellbeing -->
+  <h3 style="font-size:clamp(24px,3vw,36px);font-weight:900;text-transform:uppercase;margin-bottom:10px;">We Are <span style="color:var(--pink-2);">Here For You</span></h3>
+  <p style="font-size:15px;opacity:.65;margin-bottom:36px;">@SAP we care about your wellbeing and have resources to support you.</p>
+  <div class="wb-grid">
+    <div class="wb-card">
+      <div class="wb-icon">🧠</div>
+      <h4>Mental &amp; Emotional Support</h4>
+      <p>Access mental health resources and emotional support through SAP's wellbeing programme.</p>
+    </div>
+    <div class="wb-card">
+      <div class="wb-icon">💬</div>
+      <h4>Someone to Talk To — Confidentially</h4>
+      <p>Confidential support available whenever you need to talk. No judgement, full privacy guaranteed.</p>
+    </div>
+    <div class="wb-card">
+      <div class="wb-icon">🛡️</div>
+      <h4>A Safe Space</h4>
+      <p>If something doesn't feel right, reach out. We have safe spaces for every concern.</p>
+    </div>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+    <a href="https://sap.sharepoint.com/sites/206329" target="_blank" style="background:rgba(137,209,255,.1);color:var(--blue-3);padding:14px 28px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;border:2px solid rgba(137,209,255,.25);">SAP Help Offerings ↗</a>
+    <a href="https://sap.sharepoint.com/sites/206329/SitePages/For-Employees.aspx" target="_blank" style="background:rgba(137,209,255,.1);color:var(--blue-3);padding:14px 28px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;border:2px solid rgba(137,209,255,.25);">Global People Compliance ↗</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTERN FRAMEWORK -->
+<section class="section s-alt" id="framework">
+  <h2 class="sec-title">Intern <span class="acc">Framework</span></h2>
+  <p class="sec-sub">7 principles that guide how we work with and support interns at SAP Barcelona.</p>
+
+  <div class="fw-grid">
+    <div class="fw-card fw1">
+      <div class="fw-num">01</div>
+      <h4>Interns are here to learn and grow</h4>
+      <p>Their focus should be on achieving <strong>learning goals</strong> rather than performance targets, as per Spanish law.</p>
+    </div>
+    <div class="fw-card fw2">
+      <div class="fw-num">02</div>
+      <h4>Encourage innovation and confidence</h4>
+      <p>Interns should share their ideas and challenge existing processes. Encourage fresh perspectives and exploration.</p>
+    </div>
+    <div class="fw-card fw3">
+      <div class="fw-num">03</div>
+      <h4>Balance routine tasks with meaningful activities</h4>
+      <p>Ensure interns engage in <strong>meaningful projects</strong> that foster growth — not just admin tasks.</p>
+    </div>
+    <div class="fw-card fw4">
+      <div class="fw-num">04</div>
+      <h4>Prioritise open and regular communication</h4>
+      <p>Regular <strong>1:1 sessions</strong> are recommended. Include interns in team meetings and events to make them feel valued.</p>
+    </div>
+    <div class="fw-card fw5">
+      <div class="fw-num">05</div>
+      <h4>Foster curiosity and networking</h4>
+      <p>Encourage interns to be curious, expand their <strong>professional network</strong>, and meet people across SAP.</p>
+    </div>
+    <div class="fw-card fw6">
+      <div class="fw-num">06</div>
+      <h4>Foster a positive and safe workplace culture</h4>
+      <p>Respect work-life balance. Avoid contact outside work hours — interns deserve the same rights as employees.</p>
+    </div>
+    <div class="fw-card fw7">
+      <div class="fw-num">07</div>
+      <h4>Respect the unique status of interns in Spain</h4>
+      <p>Interns are <strong>not employees</strong>. They cannot work from outside Spain nor work on any public holidays. Check with your PM.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO IS WHO -->
+<section class="section s-navy" id="whoiswho">
+  <h2 class="sec-title">Who Is <span class="accp">Who?</span></h2>
+  <p class="sec-sub">The people supporting your internship journey — know who to go to for what.</p>
+
+  <div class="who-grid">
+    <div class="who-card">
+      <h4>Program Manager</h4>
+      <div class="wname">Jeff Davis</div>
+      <div class="wrole">Intern Line Manager</div>
+      <ul>
+        <li>Facilitates smooth onboarding &amp; learning</li>
+        <li>Supports intern well-being &amp; career growth</li>
+        <li>Collaborates with OMs &amp; Buddies</li>
+        <li>Oversees HR matters: holidays, sick leave, compliance</li>
+        <li>Empowers interns to share their voice</li>
+      </ul>
+      <div class="who-contact">
+        <a href="mailto:jeff.davis@sap.com">jeff.davis@sap.com</a>
+        +34 669 543 617
+      </div>
+    </div>
+
+    <div class="who-card wc-blue">
+      <h4>Operational Managers</h4>
+      <div class="wname">Role-dependent — see below</div>
+      <div class="wrole">Day-to-Day Activities</div>
+      <ul>
+        <li>Directs daily activities aligned to team goals</li>
+        <li>Assigns &amp; oversees tasks</li>
+        <li>Provides real-time guidance</li>
+        <li>Fosters an engaging work environment</li>
+      </ul>
+      <div class="who-contact" style="border-top-color:#dde; padding-top:14px; margin-top:14px; font-size:12px; color:#555; line-height:1.7;">
+        <strong style="display:block; margin-bottom:6px; color:#0040b0; text-transform:uppercase; letter-spacing:.3px; font-size:11px;">Your OM depends on your role</strong>
+        <span style="display:block;">🔵 <strong>DDA:</strong> DCM (Digital Campaign Manager) + DIT Team</span>
+        <span style="display:block;">🟣 <strong>SDA:</strong> DCM + SDE Manager</span>
+        <span style="display:block; margin-top:8px; color:#888; font-style:italic;">For role-specific onboarding, refer to the DDA or SDA Guided Journey.</span>
+      </div>
+    </div>
+
+    <div class="who-card">
+      <h4>Canguro Service</h4>
+      <div class="wname">Marcel Gago &amp; Fiorella Lavaggi</div>
+      <div class="wrole">Talent Coordination</div>
+      <ul>
+        <li>All HR &amp; admin documents (DocuSign)</li>
+        <li>NIE / TIE, CATSALUT, SSN queries</li>
+        <li>Pluxee meal voucher access</li>
+        <li>Sick leave &amp; absence coordination</li>
+      </ul>
+      <div class="who-contact">
+        <a href="mailto:m.gago@sap.com">m.gago@sap.com · +34 697 512 733</a>
+        <a href="mailto:fiorella.lavaggi@sap.com">fiorella.lavaggi@sap.com · +34 659 795 554</a>
+      </div>
+    </div>
+
+    <div class="who-card wc-gold">
+      <h4>Buddy</h4>
+      <div class="wname">Assigned at onboarding</div>
+      <div class="wrole">Day-One Support</div>
+      <ul>
+        <li>Welcome &amp; support from day one</li>
+        <li>Settle nerves, build confidence</li>
+        <li>Create connections across the team</li>
+        <li>Inspire success &amp; make a difference</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ORG SPLIT -->
+  <div style="margin-top:56px;">
+    <h3 style="font-size:clamp(24px,3vw,36px);font-weight:900;text-transform:uppercase;margin-bottom:10px;">SAP España <span style="color:var(--blue-3);">VS</span> Digital HUB</h3>
+    <p style="font-size:15px;opacity:.65;margin-bottom:32px;">Understand which organisation you belong to and how they differ.</p>
+    <div class="org-split">
+      <div class="org-col oc-r">
+        <h4>Digital HUB Barcelona</h4>
+        <ul>
+          <li><span>Works at scale across multiple MUs &amp; LoBs</span></li>
+          <li><span>Remote setup from Barcelona</span></li>
+          <li><span>Partner-led and data-driven approach</span></li>
+          <li><span>Centralised, high-volume operations</span></li>
+          <li><span>Corporate Digital &amp; Partner-Led segments</span></li>
+        </ul>
+      </div>
+      <div class="org-col oc-l">
+        <h4>SAP España</h4>
+        <ul>
+          <li><span>Local Market (Spain)</span></li>
+          <li><span>Direct Customer Engagement</span></li>
+          <li><span>Sales, Consulting &amp; Delivery</span></li>
+          <li><span>Focus on Complex / Strategic Accounts</span></li>
+          <li><span>Enterprise &amp; Corporate Field segments</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLAN BEE -->
+<section class="section s-alt" id="planbee">
+  <h2 class="sec-title">The Plan Bee <span class="acc">Team</span></h2>
+  <p class="sec-sub">The Plan Bee Team supports your internship journey as a whole — from application to onboarding and general experience.</p>
+
+  <div class="two-col" style="margin-bottom:64px;">
+    <div>
+      <h3 style="font-size:24px;font-weight:900;text-transform:uppercase;color:var(--pink-2);margin-bottom:20px;">SAP iXp Intern Committee</h3>
+      <p style="font-size:15px;line-height:1.8;opacity:.85;margin-bottom:14px;">The iXp Committee is responsible for planning and executing professional development learning series &amp; networking events. <em style="opacity:.6;">For Interns, By Interns.</em></p>
+      <p style="font-size:14px;line-height:1.8;opacity:.7;margin-bottom:24px;">If you're passionate about building community, planning events, workshops and getting involved in SAP — apply to join!</p>
+      <a href="mailto:mairead.o.leary@sap.com" style="background:var(--pink-1);color:var(--white);padding:14px 28px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;display:inline-block;">Contact Mairead O'Leary →</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:28px;">
+        <div style="background:rgba(254,173,200,.08);border:1px solid rgba(254,173,200,.2);border-radius:14px;padding:20px 16px;text-align:center;">
+          <p style="font-size:13px;font-weight:700;color:var(--pink-2);margin-bottom:6px;">Enrich Experience</p>
+          <p style="font-size:12px;opacity:.65;line-height:1.5;">Make every intern's journey more engaging and impactful.</p>
+        </div>
+        <div style="background:rgba(254,173,200,.08);border:1px solid rgba(254,173,200,.2);border-radius:14px;padding:20px 16px;text-align:center;">
+          <p style="font-size:13px;font-weight:700;color:var(--pink-2);margin-bottom:6px;">Enable Career Growth</p>
+          <p style="font-size:12px;opacity:.65;line-height:1.5;">Provide learning opportunities for professional development.</p>
+        </div>
+        <div style="background:rgba(254,173,200,.08);border:1px solid rgba(254,173,200,.2);border-radius:14px;padding:20px 16px;text-align:center;">
+          <p style="font-size:13px;font-weight:700;color:var(--pink-2);margin-bottom:6px;">Build Community</p>
+          <p style="font-size:12px;opacity:.65;line-height:1.5;">Connect interns through events and shared experiences.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:24px;font-weight:900;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">The Go-To Team</h3>
+      <p style="font-size:15px;line-height:1.8;opacity:.85;margin-bottom:14px;">The Go-To Team provides day-to-day workplace support, coordinating services and assisting employees to keep office operations running smoothly.</p>
+      <a href="mailto:sapbcngototeam@sap.com" style="background:rgba(255,201,51,.15);color:var(--gold);padding:14px 28px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;border:2px solid rgba(255,201,51,.3);display:inline-block;">sapbcngototeam@sap.com →</a>
+      <div style="margin-top:24px;background:rgba(255,201,51,.06);border-radius:14px;padding:20px 24px;border:1px solid rgba(255,201,51,.18);font-size:13px;opacity:.8;line-height:1.8;">
+        <strong style="color:var(--gold);">Services:</strong> Meeting room coordination · Catering support · Office logistics · Facilities coordination · Security support · Workplace assistance · Employee &amp; visitor support
+      </div>
+      <div class="goto-grid">
+        <div class="goto-card">
+          <h5>Josep Garcia</h5>
+          <p>Front Desk · 1st Floor</p>
+        </div>
+        <div class="goto-card">
+          <h5>Stanislava Popova</h5>
+          <p>Front Desk · 12th Floor</p>
+        </div>
+        <div class="goto-card" style="grid-column:1/-1;">
+          <h5>Cristal Trujillo</h5>
+          <p>Location Responsible · <a href="https://sap.sharepoint.com/sites/210996" target="_blank" style="color:var(--blue-3);font-size:12px;">Location Experience Home ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacts -->
+  <h3 style="font-size:clamp(22px,3vw,34px);font-weight:900;text-transform:uppercase;margin-bottom:10px;">Key <span style="color:var(--blue-3);">Contacts</span></h3>
+  <p style="font-size:15px;opacity:.65;margin-bottom:32px;">Don't hesitate to reach out — we're here to help.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <h4>Talent Coordination</h4>
+      <div class="tname">Marcel Gago Banús</div>
+      <div class="trole">Talent Coordinator · Spain</div>
+      <a href="mailto:m.gago@sap.com">m.gago@sap.com</a>
+      <a href="tel:+34697512733">+34 697 512 733</a>
+    </div>
+    <div class="team-card">
+      <h4>Canguro Service</h4>
+      <div class="tname">Fiorella Lavaggi</div>
+      <div class="trole">Talent Coordinator · Spain</div>
+      <a href="mailto:fiorella.lavaggi@sap.com">fiorella.lavaggi@sap.com</a>
+      <a href="tel:+34659795554">+34 659 795 554</a>
+    </div>
+    <div class="team-card">
+      <h4>Program Manager</h4>
+      <div class="tname">Jeff Davis</div>
+      <div class="trole">Intern Line Manager</div>
+      <a href="mailto:jeff.davis@sap.com">jeff.davis@sap.com</a>
+      <a href="tel:+34669543617">+34 669 543 617</a>
+    </div>
+    <div class="team-card">
+      <h4>iXp Committee Lead</h4>
+      <div class="tname">Mairead O'Leary</div>
+      <div class="trole">iXp Lead — Ireland, Nordics &amp; Spain</div>
+      <a href="mailto:mairead.o.leary@sap.com">mairead.o.leary@sap.com</a>
+    </div>
+    <div class="team-card">
+      <h4>Go-To Team</h4>
+      <div class="tname">Office Support BCN</div>
+      <div class="trole">Workplace Operations</div>
+      <a href="mailto:sapbcngototeam@sap.com">sapbcngototeam@sap.com</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section s-navy" id="faq">
+  <h2 class="sec-title">FAQ <span class="accp">Section</span></h2>
+  <p class="sec-sub">Quick answers to the most common intern questions. For anything not listed here, contact the Canguro Service.</p>
+
+  <div class="faq-wrap">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Where can I find answers to the most common questions? <span class="arr">▾</span></div>
+      <div class="faq-a">Use <strong>SAP One</strong> (one.int.sap/home) — SAP's internal search engine — for almost anything. For specific HR topics, contact the Canguro Service at fiorella.lavaggi@sap.com or m.gago@sap.com.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Who signs documents related to my internship? <span class="arr">▾</span></div>
+      <div class="faq-a">All documents that need signing must be sent to the Canguro Service at <a href="mailto:fiorella.lavaggi@sap.com">fiorella.lavaggi@sap.com</a> or <a href="mailto:m.gago@sap.com">m.gago@sap.com</a>. All documents are signed via <strong>DocuSign</strong>.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I get access to my payslips / payroll portal? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        Watch for an email titled <em>"Datos de acceso al Autoservicio del empleado"</em> from <strong>es_E-Payroll@pwc.com</strong>. Log in at <strong>mad-payroll.pwc.es</strong> → Mis documentos → Recibos de salarios.<br><br>
+        <strong>Issues with the portal?</strong> Get your Personal Number from <em>My Job Profile</em> in SAP, then email <a href="mailto:es_avisos_portaldelempleado@pwc.com">es_avisos_portaldelempleado@pwc.com</a> requesting a password reset with your username.<br><br>
+        Also accessible via <a href="https://one.int.sap/me@sap/compensation" target="_blank">OneSAP → Compensation ↗</a>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What do I do if I have an issue with my payroll platform? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        1. Get your <strong>Personal Number</strong> (not your i-Number) — go to <em>My Job Profile</em> in SAP and copy it.<br>
+        2. Email <a href="mailto:es_avisos_portaldelempleado@pwc.com">es_avisos_portaldelempleado@pwc.com</a> with your username and a short message:<br><br>
+        <em style="background:rgba(255,255,255,.05);display:block;padding:12px 16px;border-radius:8px;margin:8px 0;">Hello, can you please reset my password? I want to get access to my payslip. User: XXXXXX</em>
+        3. Wait for their response — they usually respond quickly. Then access the portal with your new credentials.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">I want to go on vacation — what do I do? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        1. Discuss and agree your leave dates with your manager (OM).<br>
+        2. Mark your <strong>Outlook calendar</strong> as Out of Office for the approved dates.<br>
+        3. Register the days in <strong>SuccessMaps</strong> as Vacation / Annual Leave.<br>
+        4. The day before your leave begins, activate your <strong>Outlook Out of Office</strong> automatic reply.<br><br>
+        <strong>Interns have 1.5 vacation days per month</strong> of internship.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What do I do if I wake up sick? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        Notify your manager(s) on the <strong>first morning, before your start time</strong>.<br><br>
+        • <strong>Up to 3 days:</strong> No medical note required. Log in SuccessMaps as sick leave.<br>
+        • <strong>More than 3 days (CATSALUT — public health):</strong> Get a Social Security doctor's note. Register as <em>Certified Sickness</em> in SuccessMaps.<br>
+        • <strong>More than 3 days (private healthcare):</strong> Send the doctor's note directly to the Canguro Service — do <strong>NOT</strong> log in SuccessMaps.<br><br>
+        <em>*If you were hired by Jeff, inform him as well in the event of sick leave.</em>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What do I do if I have a mandatory university activity? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        For <strong>curricular internships only</strong>: exam or presentation days at your university do NOT require annual leave days.<br><br>
+        • Agree any travel days with your OM and log them in SuccessMaps.<br>
+        • Do <strong>NOT</strong> take your laptop or work while abroad for academic activities.<br>
+        • Any additional vacation days must be logged and communicated to your manager.<br>
+        • If any doubts — consult the Canguro Service.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What are the bank holidays in Catalunya? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        By law, interns are <strong>NOT allowed to work on public holidays</strong>.<br><br>
+        Holidays are classified as: <strong>(E)</strong> National · <strong>(A)</strong> Regional · <strong>(L)</strong> Local.<br><br>
+        <a href="https://calendarioslaborales.com/calendario-laboral-barcelona-2026.htm" target="_blank">2026 Barcelona Holiday Calendar ↗</a>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are interns allowed to work on public holidays? <span class="arr">▾</span></div>
+      <div class="faq-a"><strong>No.</strong> Interns have a special status in Spain meaning they are not employees. They cannot work from outside Spain, nor work any public holiday available to them. Check with your PM.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How can I record my working time? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        Record your time weekly in <strong>SuccessMaps</strong>. Schedule a recurring calendar block (e.g. Friday afternoon) so you don't forget.<br><br>
+        <strong>Lunch Vouchers (Pluxee):</strong><br>
+        1. Click the eligible day in your timesheet.<br>
+        2. Select Record — 1 voucher is added automatically.<br>
+        3. Click Update Weekly Time Sheet. Repeat for each eligible day.<br>
+        4. At end of week, click Submit Weekly Time Sheet. Leave non-eligible days blank.<br>
+        5. Submit within 2 weeks to avoid losing vouchers.<br><br>
+        <em>Vacation days and public holidays are not eligible for lunch vouchers.</em>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What benefits do I have? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        • <strong>Meal Vouchers (Pluxee España):</strong> €11/day for eligible interns with NIE/TIE. Send a copy of your NIE to Fiorella &amp; Marcel as soon as you obtain it.<br>
+        • <strong>LinkedIn Learning:</strong> Free access using your SAP email at <a href="https://www.linkedin.com/learning-login/" target="_blank">linkedin.com/learning ↗</a><br>
+        • <strong>SAP BCN Activity Club:</strong> Sports, events and activities in Barcelona.<br>
+        • <strong>Restaurant Discounts:</strong> Available via SAP's partner programme.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Why is my Pluxee not working? <span class="arr">▾</span></div>
+      <div class="faq-a">Pluxee requires a valid <strong>NIE/TIE</strong>. If you haven't submitted yours yet, send a copy to <a href="mailto:fiorella.lavaggi@sap.com">fiorella.lavaggi@sap.com</a> and <a href="mailto:m.gago@sap.com">m.gago@sap.com</a> as soon as possible to get your card activated.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What mandatory paperwork do I need to obtain? <span class="arr">▾</span></div>
+      <div class="faq-a">
+        • <strong>NIE</strong> — European Identification Number<br>
+        • <strong>SSN</strong> — Social Security Number<br>
+        • <strong>Empadronamiento</strong> — Townhall registration (<a href="https://seuelectronica.ajuntament.barcelona.cat/oficinavirtual/es/tramit/20200001402" target="_blank">Barcelona portal ↗</a>)<br>
+        • <strong>CATSALUT</strong> — Catalan Public Health System<br><br>
+        <em>YouTube tutorials may be outdated — always check official government websites for the most reliable information.</em>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How can I join the iXp Intern Committee? <span class="arr">▾</span></div>
+      <div class="faq-a">Reach out to <a href="mailto:mairead.o.leary@sap.com">Mairead O'Leary</a>, SAP iXp Lead for Ireland, Nordics &amp; Spain. If you're passionate about building community, planning events, workshops and getting involved in SAP — apply!</div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div style="margin-top:56px;background:linear-gradient(135deg,#510136,var(--pink-1));border-radius:24px;padding:64px 48px;text-align:center;">
+    <h3 style="font-size:clamp(26px,4vw,44px);font-weight:900;text-transform:uppercase;margin-bottom:14px;">Have more questions?</h3>
+    <p style="font-size:15px;opacity:.85;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">Contact us for further information. Takes less than 2 minutes.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="mailto:fiorella.lavaggi@sap.com,carmen.popa@sap.com" style="background:var(--white);color:var(--pink-1);padding:16px 36px;border-radius:100px;text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;">Contact Us →</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfo1uFc0jgmrloQfqEYNz5I5SL976eJ0oiRAqgFR-lrkO9KLw/viewform" target="_blank" style="background:rgba(255,255,255,.15);color:var(--white);padding:16px 36px;border-radius:100px;text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;border:2px solid rgba(255,255,255,.35);">Leave Feedback</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTINUE WITH ROLE SPECIFIC ONBOARDING -->
+<section class="section s-alt" id="continue">
+  <h2 class="sec-title">Continue with <span class="acc">Role Specific</span> Onboarding</h2>
+  <p class="sec-sub">Local onboarding done? Now dive into the journey built specifically for your role — with tools, timelines, and resources tailored to your team.</p>
+
+  <div class="continue-grid">
+    <a class="continue-card cc-dda" href="dda-guided-journey-v4.html">
+      <div class="cc-label">Digital Demand Associate</div>
+      <div class="cc-role">DDA Journey</div>
+      <div class="cc-desc">Deep profiling, Outreach execution, LoB knowledge and your full 6-month roadmap to graduation.</div>
+      <div class="cc-arrow">→</div>
+    </a>
+    <a class="continue-card cc-sda" href="sda-guided-journey-v4.html">
+      <div class="cc-label">Sales Development</div>
+      <div class="cc-role">SDA Journey</div>
+      <div class="cc-desc">Your complete guide as a Sales Development Associate — pipeline, prospecting and growing your skills.</div>
+      <div class="cc-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p><strong>Local Intern Onboarding</strong> · SAP Digital Hub Barcelona · EMEA</p>
+    <p>Last updated: June 2026 · Admin: Louis Wagner (louis.wagner@sap.com)</p>
+  </div>
+  <div class="f-links">
+    <a href="dda-guided-journey-v4.html">DDA Journey</a>
+    <a href="sda-guided-journey-v4.html">SDA Journey</a>
+    <a href="https://sap.sharepoint.com/sites/202996?e=1%3A6b26261363994e11981aa8c25159c7b5" target="_blank">SharePoint ↗</a>
+  </div>
+</footer>
+
+<a class="back-top" href="#top">↑</a>
+
+<script>
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>

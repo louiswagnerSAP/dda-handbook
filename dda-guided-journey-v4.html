@@ -1,0 +1,973 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDA Guided Journey — SAP Digital Hub Barcelona</title>
+<style>
+:root {
+  --navy:   #00144a;
+  --blue-1: #0040b0;
+  --blue-2: #1b90ff;
+  --blue-3: #89d1ff;
+  --blue-4: #ebf8ff;
+  --pink-1: #ba066c;
+  --pink-2: #feadc8;
+  --pink-3: #fecbda;
+  --pink-4: #ffdce8;
+  --teal:   #035663;
+  --gold:   #ffc933;
+  --white:  #ffffff;
+  --text:   #191919;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'72 Brand','Segoe UI',Arial,sans-serif; background:var(--navy); color:var(--white); }
+
+/* NAV */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:var(--pink-2);
+  display:flex; align-items:center;
+  padding:0 40px;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+  flex-wrap:wrap; gap:0;
+}
+nav .logo { font-size:20px; font-weight:900; color:var(--navy); margin-right:28px; letter-spacing:-1px; text-decoration:none; flex-shrink:0; }
+nav a.nl {
+  display:block; padding:20px 18px;
+  color:var(--navy); font-weight:700; font-size:13px;
+  text-decoration:none; text-transform:uppercase; letter-spacing:.5px;
+  transition:background .15s; white-space:nowrap;
+}
+nav a.nl:hover, nav a.nl.active { background:rgba(0,0,0,.09); }
+.nav-gap { flex:1; }
+.nav-btns { display:flex; gap:10px; align-items:center; padding:10px 0; flex-shrink:0; }
+.nav-btn {
+  padding:11px 22px; border-radius:100px;
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.4px;
+  text-decoration:none; transition:all .15s; white-space:nowrap;
+}
+.nb-sda { background:transparent; color:var(--navy); border:2px solid var(--navy); }
+.nb-sda:hover { background:var(--navy); color:var(--blue-3); }
+.nb-ob  { background:var(--navy); color:var(--blue-3); border:2px solid transparent; }
+.nb-ob:hover  { background:var(--blue-1); color:var(--white); }
+.nb-handbook { background:var(--gold); color:var(--navy); border:2px solid transparent; font-weight:700; }
+.nb-handbook:hover { background:#c9960a; color:var(--navy); }
+
+/* INTERNAL NOTE */
+.note-bar {
+  background:var(--blue-3); color:var(--navy);
+  text-align:center; padding:9px;
+  font-size:12px; font-weight:700; letter-spacing:.4px;
+}
+
+/* ROLE CONTEXT BANNER */
+.role-banner {
+  background:rgba(137,209,255,.07);
+  border-left:4px solid var(--blue-3);
+  margin:0 80px 0;
+  padding:20px 28px;
+  font-size:14px; color:#a6d4f5; line-height:1.7;
+}
+.role-banner strong { color:var(--white); }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg, var(--navy) 55%, #0030a0 100%);
+  padding:100px 80px 80px;
+  position:relative; overflow:hidden;
+}
+.hero::after {
+  content:''; position:absolute; right:-80px; bottom:-80px;
+  width:480px; height:480px; border-radius:50%;
+  background:rgba(137,209,255,.06); pointer-events:none;
+}
+.hero::before {
+  content:'DDA'; position:absolute; right:-10px; top:-20px;
+  font-size:300px; font-weight:900; color:rgba(255,255,255,.03);
+  line-height:1; pointer-events:none; user-select:none;
+}
+.hero-tag {
+  display:inline-block; padding:7px 20px;
+  background:var(--pink-2); color:var(--navy);
+  border-radius:100px; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.5px; margin-bottom:28px;
+}
+.hero h1 {
+  font-size:clamp(48px,7vw,84px); font-weight:900;
+  text-transform:uppercase; line-height:1.0; margin-bottom:20px;
+  position:relative; z-index:1;
+}
+.hero h1 span { color:var(--blue-3); }
+.hero p { font-size:17px; color:#a6d4f5; max-width:560px; line-height:1.75; position:relative; z-index:1; }
+.hero-btns { display:flex; gap:16px; margin-top:40px; flex-wrap:wrap; position:relative; z-index:1; }
+.btn-main {
+  padding:16px 36px; border-radius:100px;
+  background:var(--blue-1); color:var(--white);
+  font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:.4px;
+  text-decoration:none; transition:all .15s;
+}
+.btn-main:hover { background:var(--blue-2); transform:translateY(-2px); }
+.btn-ghost {
+  padding:16px 36px; border-radius:100px;
+  background:rgba(255,255,255,.08); color:var(--blue-3);
+  font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:.4px;
+  text-decoration:none; border:2px solid rgba(137,209,255,.35); transition:all .15s;
+}
+.btn-ghost:hover { border-color:var(--blue-3); transform:translateY(-2px); }
+
+/* SECTIONS */
+.section { padding:80px 80px; }
+.section.s-alt { background:#00102e; }
+.section.s-navy { background:var(--navy); }
+
+.sec-title {
+  font-size:clamp(32px,4.5vw,56px); font-weight:900;
+  text-transform:uppercase; margin-bottom:10px; line-height:1.05;
+}
+.sec-title .acc  { color:var(--blue-3); }
+.sec-title .accp { color:var(--pink-2); }
+.sec-title .accg { color:var(--gold); }
+.sec-sub { font-size:15px; color:#a6d4f5; margin-bottom:52px; line-height:1.6; max-width:640px; }
+
+/* PILLARS */
+.pillars { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+.pillar {
+  border-radius:20px; padding:44px 36px;
+  display:flex; flex-direction:column; gap:16px;
+  transition:transform .2s, box-shadow .2s;
+}
+.pillar:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(0,0,0,.35); }
+.pillar.p1 { background:linear-gradient(135deg,var(--blue-1),#0027a0); }
+.pillar.p2 { background:linear-gradient(135deg,var(--teal),#024a56); }
+.pillar.p3 { background:linear-gradient(135deg,var(--pink-1),#880055); }
+.pillar-num { font-size:64px; font-weight:900; opacity:.2; line-height:1; }
+.pillar h3 { font-size:26px; font-weight:900; text-transform:uppercase; }
+.pillar p  { font-size:14px; line-height:1.7; opacity:.85; }
+.pillar ul { list-style:none; padding:0; margin-top:4px; display:flex; flex-direction:column; gap:8px; }
+.pillar ul li { font-size:13px; color:var(--blue-3); display:flex; gap:8px; align-items:flex-start; }
+.pillar ul li::before { content:'→'; opacity:.5; flex-shrink:0; }
+
+/* TIMELINE */
+.timeline { display:flex; flex-direction:column; gap:0; position:relative; }
+.timeline::before {
+  content:''; position:absolute; left:200px; top:0; bottom:0; width:3px;
+  background:linear-gradient(to bottom,var(--blue-3),var(--blue-1),var(--blue-2),var(--pink-2),var(--pink-1),var(--gold));
+  border-radius:2px;
+}
+.phase {
+  display:grid; grid-template-columns:200px 1fr;
+  position:relative; min-height:100px;
+}
+.phase::before {
+  content:''; position:absolute; left:188px; top:36px;
+  width:24px; height:24px; border-radius:50%;
+  background:var(--navy); border:3px solid var(--blue-3);
+  z-index:1;
+}
+.phase.ph2::before { border-color:var(--blue-2); }
+.phase.ph3::before { border-color:var(--blue-1); }
+.phase.ph4::before { border-color:var(--pink-2); }
+.phase.ph5::before { border-color:var(--pink-1); }
+.phase.ph6::before { border-color:var(--gold); }
+.phase-label {
+  padding:32px 28px 32px 0; text-align:right;
+  font-size:12px; font-weight:800; text-transform:uppercase;
+  color:var(--blue-3); line-height:1.5; letter-spacing:.3px;
+}
+.phase.ph2 .phase-label { color:var(--blue-2); }
+.phase.ph3 .phase-label { color:var(--blue-1); }
+.phase.ph4 .phase-label { color:var(--pink-2); }
+.phase.ph5 .phase-label { color:var(--pink-1); }
+.phase.ph6 .phase-label { color:var(--gold); }
+.phase-body {
+  padding:32px 0 32px 48px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.phase:last-child .phase-body { border-bottom:none; }
+.phase-body h4 {
+  font-size:20px; font-weight:800; text-transform:uppercase;
+  margin-bottom:16px; color:var(--white);
+}
+.phase-body ul { list-style:none; padding:0; display:flex; flex-direction:column; gap:10px; }
+.phase-body ul li {
+  font-size:14px; line-height:1.6; color:var(--blue-3);
+  display:flex; gap:10px; align-items:flex-start;
+}
+.phase-body ul li::before { content:'→'; flex-shrink:0; opacity:.5; margin-top:1px; }
+.phase-body ul li span { color:rgba(255,255,255,.82); }
+.phase-note { font-size:11px; color:rgba(255,255,255,.3); margin-top:16px; font-style:italic; }
+
+/* QUALITY CHECKLIST */
+.checklist-box {
+  background:rgba(137,209,255,.06);
+  border:1px solid rgba(137,209,255,.18);
+  border-radius:16px; padding:28px 32px; margin-top:40px;
+}
+.checklist-box h5 { font-size:13px; font-weight:800; text-transform:uppercase; color:var(--blue-3); margin-bottom:16px; letter-spacing:.4px; }
+.checklist-box ul { list-style:none; padding:0; display:flex; flex-direction:column; gap:8px; }
+.checklist-box ul li { font-size:13px; color:rgba(255,255,255,.75); display:flex; gap:10px; align-items:flex-start; }
+.checklist-box ul li::before { content:'✓'; color:var(--blue-3); flex-shrink:0; font-weight:700; }
+
+/* WHO IS WHO */
+.who-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+.who-card {
+  background:var(--white); color:var(--text);
+  border-radius:20px; padding:36px 28px;
+  border-top:5px solid var(--pink-2);
+  transition:transform .2s, box-shadow .2s;
+}
+.who-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,.15); }
+.who-card.wc-blue { border-top-color:var(--blue-2); }
+.who-card.wc-gold { border-top-color:var(--gold); }
+.who-card.wc-teal { border-top-color:var(--teal); }
+.who-card h4 { font-size:12px; font-weight:700; text-transform:uppercase; color:var(--pink-1); margin-bottom:10px; letter-spacing:.4px; }
+.who-card.wc-blue h4 { color:var(--blue-1); }
+.who-card.wc-gold h4 { color:#8a6000; }
+.who-card.wc-teal h4 { color:var(--teal); }
+.who-card .wname { font-size:20px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.who-card .wrole { font-size:12px; color:var(--pink-1); font-weight:700; margin-bottom:14px; text-transform:uppercase; }
+.who-card.wc-blue .wrole { color:var(--blue-1); }
+.who-card ul { list-style:none; padding:0; font-size:13px; line-height:1.9; color:#444; }
+.who-card ul li::before { content:'· '; color:var(--pink-1); font-weight:700; }
+.who-card.wc-blue ul li::before { color:var(--blue-1); }
+.who-card p  { font-size:13px; color:#555; line-height:1.6; }
+.who-card .wcontact { margin-top:14px; font-size:12px; color:#888; border-top:1px solid #eee; padding-top:12px; }
+.who-card .wcontact a { color:var(--blue-1); text-decoration:none; display:block; }
+
+/* RESOURCES */
+.res-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+.res-card {
+  background:rgba(137,209,255,.08);
+  border:1px solid rgba(137,209,255,.2);
+  border-radius:18px; padding:32px 28px;
+  text-decoration:none; color:var(--white);
+  transition:background .2s, transform .2s;
+  display:flex; flex-direction:column; gap:12px;
+}
+.res-card:hover { background:rgba(137,209,255,.16); transform:translateY(-4px); }
+.res-card .ricon { font-size:32px; }
+.res-card h4 { font-size:15px; font-weight:800; text-transform:uppercase; color:var(--blue-3); }
+.res-card p  { font-size:13px; opacity:.7; line-height:1.6; }
+
+/* FOOTER */
+footer {
+  background:#000c1f; padding:48px 80px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+}
+footer p { font-size:13px; color:#4d8fb5; line-height:1.8; }
+.f-links { display:flex; gap:28px; flex-wrap:wrap; }
+.f-links a { color:var(--blue-3); text-decoration:none; font-size:13px; }
+.f-links a:hover { text-decoration:underline; }
+
+/* BACK TOP */
+.back-top {
+  position:fixed; bottom:36px; right:36px; z-index:99;
+  width:52px; height:52px; border-radius:50%;
+  background:var(--pink-1); color:var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; text-decoration:none;
+  box-shadow:0 6px 20px rgba(0,0,0,.35); transition:transform .2s;
+}
+.back-top:hover { transform:translateY(-4px); }
+
+/* DIVIDER */
+.divider { height:1px; background:rgba(255,255,255,.07); margin:0 80px; }
+
+@media(max-width:900px) {
+  .hero, .section, footer { padding-left:24px; padding-right:24px; }
+  .hero::before { display:none; }
+  .timeline::before { left:0; }
+  .phase { grid-template-columns:1fr; }
+  .phase::before { display:none; }
+  .phase-label { text-align:left; padding:24px 0 0; }
+  .phase-body { padding:12px 0 24px; border-left:3px solid rgba(137,209,255,.3); padding-left:20px; }
+  .divider { margin:0 24px; }
+  .nav-btns { gap:6px; }
+  .nav-btn { padding:9px 14px; font-size:11px; }
+  .role-banner { margin:0 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="note-bar">SAP INTERNAL ONLY — Not intended for external use or publication · Digital Hub Barcelona · EMEA</div>
+
+<nav id="top">
+  <a class="logo" href="#top">SAP</a>
+  <a class="nl active" href="#overview">DDA Journey</a>
+  <a class="nl" href="#pillars">Three Pillars</a>
+  <a class="nl" href="#role">Role &amp; Position</a>
+  <a class="nl" href="#journey">6-Month Path</a>
+  <a class="nl" href="#whoiswho">Who's Who</a>
+  <a class="nl" href="#resources">Resources</a>
+  <span class="nav-gap"></span>
+  <div class="nav-btns">
+    <a class="nav-btn nb-ob" href="local-onboarding-v4.html">Local Onboarding →</a>
+    <a class="nav-btn nb-sda" href="sda-guided-journey-v4.html">SDA Journey →</a>
+    <a class="nav-btn nb-handbook" href="https://sap.sharepoint.com/sites/202996?e=1%3A6b26261363994e11981aa8c25159c7b5" target="_blank">DDA Handbook ↗</a>
+  </div>
+</nav>
+
+<!-- ROLE CONTEXT BANNER -->
+<div class="role-banner">
+  <strong>The DDA role is not a traditional sales role.</strong> Your main impact comes from improving the quality of data, contacts, account context and campaign readiness — so that SDEs and DCMs can act faster and more effectively. When learning a task, always ask <em>why it matters</em>: which stakeholder uses the output, what decision it supports, and what good quality looks like.
+</div>
+
+<!-- HERO -->
+<section class="hero" id="overview">
+  <div class="hero-tag">EMEA · Digital Hub BCN · 2026</div>
+  <h1>DDA <span>Guided</span><br>Journey</h1>
+  <p>Your end-to-end roadmap as a <strong>Digital Demand Associate</strong> — from day one through graduation. This handbook is made by and for DDAs to facilitate the onboarding process and acts as a general guide through daily tasks.</p>
+  <div class="hero-btns">
+    <a class="btn-main" href="#journey">View 6-Month Path →</a>
+  </div>
+  <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1;">
+    <a href="https://sap.sharepoint.com/sites/202996/SitePages/Modelyzr.aspx" target="_blank" style="background:rgba(137,209,255,.1);border:1px solid rgba(137,209,255,.3);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:var(--blue-3);text-transform:uppercase;">Tools ↗</a>
+    <a href="https://sap.sharepoint.com/sites/202996/SitePages/Relevant%20Links.aspx" target="_blank" style="background:rgba(137,209,255,.1);border:1px solid rgba(137,209,255,.3);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:var(--blue-3);text-transform:uppercase;">Best Practices ↗</a>
+    <a href="https://sap.sharepoint.com/sites/202996/SitePages/General-overview-LOB%27s.aspx" target="_blank" style="background:rgba(137,209,255,.1);border:1px solid rgba(137,209,255,.3);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:var(--blue-3);text-transform:uppercase;">General overview LOB's ↗</a>
+    <a href="https://sap.sharepoint.com/sites/202996/SitePages/DIT-TEAM.aspx" target="_blank" style="background:rgba(137,209,255,.1);border:1px solid rgba(137,209,255,.3);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:var(--blue-3);text-transform:uppercase;">DIT Team ↗</a>
+  </div>
+  <p style="margin-top:24px;font-size:12px;color:#89d1ff;opacity:.5;">Updated July 2026 · v3.0</p>
+</section>
+
+<!-- THREE PILLARS -->
+<section class="section s-alt" id="pillars">
+  <h2 class="sec-title">Three Pillars of <span class="acc">Being a DDA</span></h2>
+  <p class="sec-sub">Everything you do as a DDA connects back to one of these three pillars. Together they define what good looks like — and what separates a DDA who just fills lists from one who drives real pipeline impact.</p>
+
+  <div class="pillars">
+    <div class="pillar p1">
+      <div class="pillar-num">I</div>
+      <h3>Deep Profiling</h3>
+      <p class="pillar-tagline"><em>The right account. The right person. At the right time.</em></p>
+      <p>You identify and qualify target accounts before anyone sends a single message. Bad data wastes everyone's time — great profiling is what makes outreach land. This is where your impact starts.</p>
+      <ul>
+        <li><span>5-step deep profiling method</span></li>
+        <li><span>ZoomInfo &amp; Sales Navigator</span></li>
+        <li><span>Company intelligence sources &amp; buying signals</span></li>
+        <li><span>Modelyzr for target list building</span></li>
+        <li><span>Trigger-based research &amp; account signals</span></li>
+      </ul>
+    </div>
+    <div class="pillar p2">
+      <div class="pillar-num">II</div>
+      <h3>Campaign &amp; Targeting Readiness</h3>
+      <p class="pillar-tagline"><em>Research without execution is just a spreadsheet.</em></p>
+      <p>You bridge data and delivery — handing SDEs and DCMs everything they need to run outreach without second-guessing the list quality. Clean handovers create real pipeline velocity.</p>
+      <ul>
+        <li><span>Contact list quality &amp; data checks</span></li>
+        <li><span>Account context &amp; persona-specific insights</span></li>
+        <li><span>Outreach structure — how sequences work</span></li>
+        <li><span>Campaign asset support where relevant</span></li>
+        <li><span>Structured handover to SDE / DCM</span></li>
+      </ul>
+    </div>
+    <div class="pillar p3">
+      <div class="pillar-num">III</div>
+      <h3>Product &amp; LoB Knowledge</h3>
+      <p class="pillar-tagline"><em>You can't find the right contact if you don't know who you're looking for.</em></p>
+      <p>Understanding SAP's portfolio turns a company name into a qualified account. You'll know which personas to target, which signals matter, and why an account fits — or doesn't.</p>
+      <ul>
+        <li><span>General overview of all LOBs</span></li>
+        <li><span>ERP · BTP · DSC · CX · HXM</span></li>
+        <li><span>LoB, product &amp; industry learning materials</span></li>
+        <li><span>SAP Value &amp; Strategy learning path</span></li>
+        <li><span>Account fit &amp; persona matching</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHERE THE DDA FITS -->
+<section class="section s-navy" id="role">
+  <h2 class="sec-title">Where the <span class="acc">DDA Fits</span></h2>
+  <p class="sec-sub">You sit at the intersection of data, research, and sales execution — before the conversation starts, you've already done the work.</p>
+
+  <div class="process-chain">
+    <div class="process-node pn-dda">
+      <div class="pn-label">DDA</div>
+      <div class="pn-sub">Before the Outreach</div>
+      <p>You build the foundation. Account research, contact qualification, list delivery. Without clean input, outreach doesn't scale.</p>
+      <ul class="pn-tags">
+        <li>Account research</li>
+        <li>Contact qualification</li>
+        <li>List delivery</li>
+      </ul>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-node pn-sde">
+      <div class="pn-label">SDE</div>
+      <div class="pn-sub">The Conversation</div>
+      <p>Sales Development Executives run sequences and calls. They depend on what you deliver.</p>
+      <ul class="pn-tags">
+        <li>Outreach sequences</li>
+        <li>Campaign execution</li>
+        <li>Prospect engagement</li>
+      </ul>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-node pn-ae">
+      <div class="pn-label">AE / MU Sales</div>
+      <div class="pn-sub">The Opportunity</div>
+      <p>When outreach lands right, it becomes a qualified pipeline opportunity for the Account Executive or Market Unit sales team.</p>
+      <ul class="pn-tags">
+        <li>Qualified meetings</li>
+        <li>Pipeline creation</li>
+        <li>Revenue impact</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="role-note">Your role is upstream — which means your quality decisions have a downstream effect on every touchpoint. A wrong contact means a wasted sequence. A well-researched account opens the right door.</p>
+
+  <div class="dual-membership">
+    <h3 class="dm-title">You belong to <span style="color:var(--blue-3);">two teams</span> at once</h3>
+    <p class="dm-sub">Most roles sit in one team. As a DDA, you're embedded in your MU/LoB for daily execution — and part of the DIT team for standards, tools, and community. Both shape how you work.</p>
+    <div class="dm-cards">
+      <div class="dm-card dm-dit">
+        <div class="dm-card-label">DIT Team</div>
+        <div class="dm-card-role">Central · EMEA-wide</div>
+        <ul>
+          <li>Sets methodology &amp; quality standards</li>
+          <li>Provides tool access &amp; guidance</li>
+          <li>Runs the DDA community</li>
+          <li>Connects you to other DDAs across EMEA</li>
+        </ul>
+      </div>
+      <div class="dm-bridge">
+        <div class="dm-you">YOU</div>
+        <div class="dm-bridge-line"></div>
+      </div>
+      <div class="dm-card dm-mu">
+        <div class="dm-card-label">MU / LoB Team</div>
+        <div class="dm-card-role">Local · Market-specific</div>
+        <ul>
+          <li>Defines the campaign brief &amp; targets</li>
+          <li>Your DCM is your line manager</li>
+          <li>SDEs are your direct stakeholders</li>
+          <li>Drives the day-to-day priorities</li>
+          <li>Gives you market &amp; account context</li>
+        </ul>
+      </div>
+    </div>
+    <p class="dm-note">Your DIT contact sets the bar for quality and gives you the tools to meet it. Your DCM and SDEs give you the brief. You answer to both — that's what makes the DDA role unique.</p>
+  </div>
+</section>
+
+<style>
+.dual-membership {
+  margin-top: 56px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 48px;
+}
+.dm-title {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.dm-sub {
+  font-size: 15px;
+  color: #a6d4f5;
+  max-width: 620px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+.dm-cards {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.dm-card {
+  flex: 1;
+  min-width: 240px;
+  border-radius: 14px;
+  padding: 32px 28px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  transition: transform .2s, box-shadow .2s;
+}
+.dm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+.dm-dit { border-top: 3px solid var(--blue-3); }
+.dm-mu  { border-top: 3px solid var(--gold); }
+.dm-card-label {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 4px;
+}
+.dm-dit .dm-card-label { color: var(--blue-3); }
+.dm-mu  .dm-card-label { color: var(--gold); }
+.dm-card-role {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  opacity: .45;
+  margin-bottom: 20px;
+}
+.dm-card ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dm-card ul li {
+  font-size: 13px;
+  color: rgba(255,255,255,.75);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+.dm-dit ul li::before { content: '→'; position: absolute; left: 0; color: var(--blue-3); opacity: .6; }
+.dm-mu  ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold); opacity: .6; }
+.dm-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  flex-shrink: 0;
+  gap: 12px;
+}
+.dm-you {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--pink-2);
+  background: rgba(254,173,200,.12);
+  border: 1px solid rgba(254,173,200,.3);
+  border-radius: 100px;
+  padding: 8px 16px;
+}
+.dm-bridge-line {
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--blue-3), var(--gold));
+  opacity: .3;
+}
+.dm-note {
+  margin-top: 32px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a6d4f5;
+  font-style: italic;
+  max-width: 700px;
+  padding-left: 20px;
+  border-left: 3px solid var(--pink-2);
+}
+@media(max-width:768px) {
+  .dm-cards { flex-direction: column; }
+  .dm-bridge { flex-direction: row; padding: 16px 0; }
+  .dm-bridge-line { width: 60px; height: 2px; background: linear-gradient(to right, var(--blue-3), var(--gold)); }
+}
+</style>
+
+<style>
+.process-chain {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.process-node {
+  flex: 1;
+  min-width: 220px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  padding: 28px 24px;
+  transition: transform .2s, box-shadow .2s;
+}
+.process-node:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+.pn-dda { border-top: 3px solid var(--blue-3); }
+.pn-sde { border-top: 3px solid var(--pink-2); }
+.pn-ae  { border-top: 3px solid var(--gold); }
+.pn-label {
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 4px;
+}
+.pn-dda .pn-label { color: var(--blue-3); }
+.pn-sde .pn-label { color: var(--pink-2); }
+.pn-ae  .pn-label { color: var(--gold); }
+.pn-sub {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  opacity: .5;
+  margin-bottom: 14px;
+}
+.process-node p {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: .8;
+  margin-bottom: 16px;
+}
+.pn-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pn-tags li {
+  font-size: 12px;
+  color: rgba(255,255,255,.5);
+  padding-left: 14px;
+  position: relative;
+}
+.pn-tags li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  opacity: .4;
+}
+.process-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  opacity: .3;
+  padding: 0 16px;
+  flex-shrink: 0;
+  align-self: center;
+}
+.role-note {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #a6d4f5;
+  max-width: 720px;
+  border-left: 3px solid var(--blue-3);
+  padding-left: 20px;
+  margin-top: 8px;
+  font-style: italic;
+}
+@media(max-width:768px) {
+  .process-chain { flex-direction: column; }
+  .process-arrow { transform: rotate(90deg); padding: 8px 0; }
+}
+</style>
+
+<div class="divider"></div>
+
+<!-- 6-MONTH JOURNEY -->
+<section class="section s-navy" id="journey">
+  <h2 class="sec-title">Your <span class="acc">6-Month</span> Path</h2>
+  <p class="sec-sub">Six months. Real skills. Real impact. Every phase builds on the last — by the end, you won't just understand the DDA role, you'll own it.</p>
+
+  <div class="timeline">
+
+    <div class="phase ph1">
+      <div class="phase-label">Day 1 – Day 15<br>Getting Started</div>
+      <div class="phase-body">
+        <h4>Setup &amp; Orientation</h4>
+        <ul>
+          <li><span>Request access to the core DDA tools relevant to your Market Unit or LoB, such as ZoomInfo, Sales Navigator, Outreach and SharePoint — additional tools such as Modelyzr, D&amp;B Hoovers or LeadGenius may depend on your team setup</span></li>
+          <li><span>Complete all mandatory training courses in week 1 (even if deadlines show later)</span></li>
+          <li><span>Read through the full DDA Handbook on SharePoint — cover all sections</span></li>
+          <li><span>Understand the DIT team structure and where DDA fits in</span></li>
+          <li><span>Meet your team and understand your assigned MU/LoB</span></li>
+          <li><span>Align with your manager on key internship milestones</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase ph2">
+      <div class="phase-label">Week 2 – Week 4<br>Tools &amp; Process Foundation</div>
+      <div class="phase-body">
+        <h4>Learn the Core Toolset</h4>
+        <ul>
+          <li><span>Complete the 5-step deep profiling method walkthrough with your Buddy</span></li>
+          <li><span>Understand Outreach from a DDA perspective: how SDEs use sequences, why data quality matters, and how contact lists support campaign execution</span></li>
+          <li><span>Shadow a full profiling cycle with your Buddy — pay attention to the reasoning behind account prioritisation and contact selection, not only the tool steps</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase ph3">
+      <div class="phase-label">Month 1 – Month 2<br>Active Profiling</div>
+      <div class="phase-body">
+        <h4>First Independent Assignments</h4>
+        <ul>
+          <li><span>Execute profiling assignments independently</span></li>
+          <li><span>Build your first target list in Modelyzr, validated by your Buddy or DCM before handover to the relevant stakeholder, such as SDE, DCM or campaign owner</span></li>
+          <li><span>Begin enriching accounts: verify emails, phone numbers, LinkedIn profiles</span></li>
+          <li><span>Understand data quality standards — flag &amp; fix incomplete records</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase ph4">
+      <div class="phase-label">Month 2 – Month 3<br>Campaign &amp; Targeting Support</div>
+      <div class="phase-body">
+        <h4>Supporting Campaign Readiness</h4>
+        <ul>
+          <li><span>Support campaign preparation by delivering clean contact lists, checking data quality, and ensuring target accounts are ready for SDE outreach</span></li>
+          <li><span>Understand how Outreach sequences are structured and support SDEs by ensuring contacts, personas and account context are accurate before enrolment</span></li>
+          <li><span>Provide account and contact insights that SDEs can use to personalise outreach, such as relevant triggers, business context and persona-specific signals</span></li>
+          <li><span>LeadGenius / DataHub: supplement ZoomInfo data for hard-to-find contacts</span></li>
+          <li><span>Where data is available, review campaign feedback with SDEs or DCMs to understand which contacts, personas and account signals performed best</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase ph5">
+      <div class="phase-label">Month 3 – Month 4<br>Full Execution</div>
+      <div class="phase-body">
+        <h4>Owning Your DDA Deliverables</h4>
+        <ul>
+          <li><span>Independently build and deliver complete, high-quality target lists based on DIT, DCM or SDE requests</span></li>
+          <li><span>Support Outreach readiness by ensuring contacts, personas and account context are accurate before SDE execution</span></li>
+          <li><span>Run full profiling cycles independently, with periodic quality checks from your DIT contact</span></li>
+          <li><span>Actively participate in the DDA community and knowledge sharing</span></li>
+         </ul>
+      </div>
+    </div>
+
+    <div class="phase ph6">
+      <div class="phase-label">Month 4 – Month 6<br>Autonomy &amp; Graduation</div>
+      <div class="phase-body">
+        <h4>Full Autonomy &amp; Graduation</h4>
+        <ul>
+          <li><span>Own the DDA workflow for your assigned MU/LoB: profiling, target list creation, data quality, account/contact enrichment and structured handover</span></li>
+          <li><span>Support newer DDAs by sharing practical tips, examples and profiling best practices</span></li>
+          <li><span>Contribute improvements to the DDA Handbook or SP pages where relevant</span></li>
+          <li><span>Present Graduate Board — showcase your journey, tools mastery, and impact</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO IS WHO -->
+<section class="section s-alt" id="whoiswho">
+  <h2 class="sec-title">Who Is <span class="accp">Who?</span></h2>
+  <p class="sec-sub">The DDA-specific contacts for your day-to-day work — your DIT team, OM and assigned stakeholders.</p>
+
+  <div class="who-grid">
+    <div class="who-card wc-blue">
+      <h4>Contact Intelligence Lead</h4>
+      <div class="wname">Vivien Weber</div>
+      <div class="wrole">DIT — tools and platform support</div>
+      <ul>
+        <li>Support for profiling &amp; data quality</li>
+        <li>Tools and platform questions</li>
+        <li>LoB-specific profiling guidance</li>
+      </ul>
+      <div class="wcontact">
+        <a href="mailto:vivien.weber@sap.com">vivien.weber@sap.com</a>
+      </div>
+    </div>
+
+    <div class="who-card wc-blue">
+      <h4>Campaign Operations Manager</h4>
+      <div class="wname">Maria Benavent</div>
+      <div class="wrole">DDA Community Lead</div>
+      <ul>
+        <li>Main contact for DDA-related questions and support</li>
+        <li>Coordination of DDA community</li> 
+      </ul>
+      <div class="wcontact">
+        <a href="mailto:maria.benavent@sap.com">maria.benavent@sap.com</a>
+      </div>
+    </div>
+
+    <div class="who-card wc-blue">
+      <h4>Digital Campaign Manager (DCM) </h4>
+      <div class="wname">Market Unit Specific</div>
+      <div class="wrole">Your Line Manager</div>
+      <ul>
+        <li>Owns the digital sales strategy for your MU/LoB</li>
+        <li>Aligns DDA work to MU-level campaign goals</li>
+        </ul>
+      <div class="wcontact">
+        <span style="color:#888;">Assigned per Market Unit/LoB</span>
+      </div>
+    </div>
+
+    <div class="who-card wc-gold">
+      <h4>Buddy</h4>
+      <div class="wname">Assigned at onboarding</div>
+      <div class="wrole">Day-One Support</div>
+      <ul>
+        <li>Helps you settle in and understand daily workflows</li>
+        <li>Answers practical day-to-day questions</li>
+        <li>Create connections across the team</li>
+        <li>First point of contact for informal questions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meet-team">
+    <p class="meet-team-label">Meet the rest of the team</p>
+    <div class="meet-btns">
+      <a class="meet-btn mb-blue" href="https://sap.sharepoint.com/sites/202996/SitePages/DIT-TEAM.aspx" target="_blank">
+        <span class="mb-icon">👥</span>
+        <span class="mb-text">
+          <strong>DIT &amp; DDA Community</strong>
+          <em>Meet the full DIT team and DDA community on SharePoint</em>
+        </span>
+        <span class="mb-arrow">↗</span>
+      </a>
+      <a class="meet-btn mb-teal" href="#" onclick="var m=document.getElementById('pdf-modal'); m.style.display='flex'; document.onkeydown=function(e){if(e.key==='Escape')m.style.display='none'}; return false;">
+        <span class="mb-icon">🗺️</span>
+        <span class="mb-text">
+          <strong>Your Market Unit Team</strong>
+          <em>See which DCMs cover your Market Unit</em>
+        </span>
+        <span class="mb-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PDF MODAL -->
+<div id="pdf-modal" style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center;">
+  <div style="position:absolute; inset:0; background:rgba(0,8,30,.85); backdrop-filter:blur(6px);" onclick="document.getElementById('pdf-modal').style.display='none'"></div>
+  <div style="position:relative; background:#0a1628; border-radius:16px; width:calc(100% - 48px); max-width:1080px; height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 32px 80px rgba(0,0,0,.6); border:1px solid rgba(255,255,255,.08);">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:18px 28px; border-bottom:1px solid rgba(255,255,255,.07); flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:20px;">🗺️</span>
+        <div>
+          <div style="font-size:15px; font-weight:700; color:#fff; letter-spacing:.01em;">Market Unit Team Coverage</div>
+          <div style="font-size:11px; color:#5b8db8; margin-top:2px;">SDE &amp; DCM assignments by Market Unit</div>
+        </div>
+      </div>
+      <button onclick="document.getElementById('pdf-modal').style.display='none'" style="background:rgba(255,255,255,.07); border:none; width:36px; height:36px; border-radius:8px; cursor:pointer; color:#aaa; font-size:18px; display:flex; align-items:center; justify-content:center; transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.14)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">✕</button>
+    </div>
+    <div style="flex:1; overflow:auto; background:#f0f2f5; display:flex; align-items:flex-start; justify-content:center; padding:24px;"><img src="sde-team-coverage.png" style="max-width:100%; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);" /></div>
+  </div>
+</div>
+
+<style>
+.meet-team {
+  margin-top: 40px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  padding-top: 32px;
+}
+.meet-team-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #999;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.meet-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.meet-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  flex: 1;
+  min-width: 280px;
+  border: 1px solid rgba(0,0,0,.08);
+  transition: transform .2s, box-shadow .2s;
+  background: #fff;
+}
+.meet-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.1);
+}
+.mb-blue { border-left: 4px solid var(--blue-2); }
+.mb-teal { border-left: 4px solid var(--teal); }
+.mb-icon { font-size: 28px; flex-shrink: 0; }
+.mb-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.mb-text strong { font-size: 15px; color: var(--navy); font-weight: 700; }
+.mb-text em { font-size: 12px; color: #777; font-style: normal; }
+.mb-arrow { font-size: 18px; color: #bbb; flex-shrink: 0; }
+</style>
+
+<div class="divider"></div>
+
+<!-- RESOURCES -->
+<section class="section s-navy" id="resources">
+  <h2 class="sec-title">Useful <span class="acc">Resources</span></h2>
+  <p class="sec-sub">Everything you need — one click away. All links go directly to the SAP SharePoint.</p>
+
+  <div class="res-grid">
+    <a class="res-card" href="https://sap.sharepoint.com/sites/202996?e=1%3A6b26261363994e11981aa8c25159c7b5" target="_blank">
+      <div class="ricon">📚</div>
+      <h4>DDA Handbook Home</h4>
+      <p>Your main SharePoint resource hub for DDA-specific guidelines, tools, and processes.</p>
+    </a>
+    <a class="res-card" href="https://sap.sharepoint.com/sites/202996/SitePages/General-overview-LOB%27s.aspx" target="_blank">
+      <div class="ricon">🏭</div>
+      <h4>General overview LOB's</h4>
+      <p>Overview of all Lines of Business — F&S, BTP, DSC, CX, HXM — with key information per LoB.</p>
+    </a>
+    <a class="res-card" href="https://sap.sharepoint.com/sites/202996/SitePages/Common-mistake.aspx" target="_blank">
+      <div class="ricon">📧</div>
+      <h4>Best Practices: Profiling, Targeting &amp; Outreach Readiness</h4>
+      <p>Common mistakes and best practices for profiling, data quality, targeting and outreach readiness.</p>
+    </a>
+    <a class="res-card" href="https://sap.sharepoint.com/sites/202996/SitePages/DIT-TEAM.aspx" target="_blank">
+      <div class="ricon">👥</div>
+      <h4>DIT Team</h4>
+      <p>Introduction to the DIT Team structure, the DDA community, and how the team is organised.</p>
+    </a>
+    <a class="res-card" href="https://sap.sharepoint.com/sites/202996/SitePages/Relevant%20Links.aspx" target="_blank">
+      <div class="ricon">🔗</div>
+      <h4>Relevant Links</h4>
+      <p>Curated collection of the most important links for day-to-day DDA work.</p>
+    </a>
+    <a class="res-card" href="https://sap.sharepoint.com/sites/202996/SitePages/Zoominfo.aspx" target="_blank">
+      <div class="ricon">📊</div>
+      <h4>Demand Intelligence Team Platform</h4>
+      <p>The DIT SharePoint platform — data, campaigns, and intelligence resources.</p>
+    </a>
+    <a class="res-card" href="https://www.canva.com/design/DAGRMEuQsAM/-5uZeHapstT_HaPKKkFRPQ/edit" target="_blank">
+      <div class="ricon">📰</div>
+      <h4>Latest DDA / DIT Newsletter</h4>
+      <p>DDA / DIT Newsletter with highlights, wins, and team updates.</p>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <div>
+    <p><strong>DDA Guided Journey</strong> · SAP Digital Hub Barcelona · EMEA</p>
+    <p>Last updated: July 2026 · v3.0 · Admin: Louis Wagner (louis.wagner@sap.com)</p>
+  </div>
+  <div class="f-links">
+    <a href="https://sap.sharepoint.com/sites/202996?e=1%3A6b26261363994e11981aa8c25159c7b5" target="_blank">DDA Handbook ↗</a>
+    <a href="local-onboarding-v4.html">Local Onboarding</a>
+    <a href="sda-guided-journey-v4.html">SDA Journey</a>
+  </div>
+</footer>
+
+<a class="back-top" href="#top">↑</a>
+
+<script>
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
